@@ -125,7 +125,7 @@ def test_as_spark_schema_should_convert_tiozin_schema() -> None:
     expected = StructType(
         [
             StructField("name", StringType()),
-            StructField("id", LongType()),
+            StructField("id", IntegerType()),
         ]
     )
     assert actual == expected
@@ -695,7 +695,7 @@ def test_enforce_schema_should_accept_tiozin_schema(spark: SparkSession) -> None
     actual = result
     expected = spark.createDataFrame(
         [{"s": {"a": "A", "b": 2}, "id": 1}],
-        schema="s STRUCT<a STRING, b LONG>, id LONG",
+        schema="s STRUCT<a STRING, b INT>, id INT",
     )
     assertDataFrameEqual(actual, expected)
 
@@ -1003,7 +1003,7 @@ def test_rename_schema_by_position_should_accept_tiozin_schema(spark: SparkSessi
     actual = result
     expected = spark.createDataFrame(
         [(1, "one")],
-        schema="id LONG, body STRING",
+        schema="id INT, body STRING",
     )
     assertDataFrameEqual(actual, expected)
 
